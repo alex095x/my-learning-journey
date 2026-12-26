@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impostor latino</title>
-<meta name="claude:search" content="Juego de fiesta tipo impostor para jugar pasando el teléfono: todos reciben la misma palabra secreta menos el impostor, que debe disimular. Categorías latinas: personajes, comidas, vehículos, bebidas, música, lugares, fútbol, leyendas y dichos. Se elige el número de jugadores e impostores, con temporizador y votación. Estilo de fiesta con papel picado en rosa mexicano, turquesa y amarillo.">
+<title>Impostor colombiano</title>
+<meta name="claude:search" content="Juego de fiesta tipo impostor para jugar pasando el teléfono: todos reciben la misma palabra secreta menos el impostor, que debe disimular. Todo es colombiano: personajes, comidas, vehículos, bebidas, música, lugares, fútbol, leyendas, novelas, animales, fiestas y dichos, cada palabra con su región. Se elige el número de jugadores e impostores, con temporizador y votación. Colores de la bandera de Colombia con banderines.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#d4006f,#2b0619);--bg2:light-dark(#b0005c,#1d0411);
---card:light-dark(#fffaf0,#3d0d26);--ink:light-dark(#2a0a1a,#fff1f7);--soft:light-dark(#7a4560,#e7b8cd);
---tq:light-dark(#00a19a,#19c3b9);--yl:#ffc72c;--line:light-dark(#f0dccb,#5a1c3c);--on:#fff}
+--bg:light-dark(#003893,#061536);--bg2:light-dark(#002566,#030c22);
+--card:light-dark(#ffffff,#0f2358);--ink:light-dark(#0b1a3d,#f1f5ff);--soft:light-dark(#4a5a80,#b8c4e6);
+--tq:light-dark(#ce1126,#e8334a);--yl:#fcd116;--line:light-dark(#dde3f0,#25397a);--on:#fff}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -42,19 +42,19 @@ main,.wrap{max-width:720px;margin:0 auto;padding:8px max(16px,4vw) 40px}
 .cats input{width:20px;height:20px;accent-color:var(--yl)}
 .tog{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px;cursor:pointer;min-height:44px}
 .tog input{width:22px;height:22px;accent-color:var(--tq)}
-.go{width:100%;background:var(--yl);color:#2a0a1a;font:28px "Lilita One",sans-serif;min-height:64px;box-shadow:0 6px 0 #c98f00}
-.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f00}
+.go{width:100%;background:var(--yl);color:#0b1a3d;font:28px "Lilita One",sans-serif;min-height:64px;box-shadow:0 6px 0 #b89400}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #b89400}
 .ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
-.err{color:#c4002f;font-weight:800;min-height:1.5em;margin:8px 0 0}
+.err{color:#ce1126;font-weight:800;min-height:1.5em;margin:8px 0 0}
 :root[data-theme=dark] .err{color:var(--yl)}
 .stage{text-align:center}
 .who{font-size:clamp(34px,9vw,48px);margin:6px 0 4px}
 .prog{color:var(--soft);font-weight:700}
 .secret{margin:20px auto;max-width:440px;border-radius:24px;padding:30px 18px;min-height:230px;display:grid;place-content:center;gap:8px;background:var(--tq);color:#fff;position:relative;overflow:hidden}
-.secret.imp{background:#1b0a12;color:var(--yl)}
+.secret.imp{background:#0a0f1f;color:var(--yl)}
 .secret .big{font-size:clamp(34px,9vw,50px);overflow-wrap:anywhere}
 .secret .tag{font-weight:800;opacity:.9}
-.cover{background:repeating-linear-gradient(45deg,var(--yl) 0 22px,#ffb000 22px 44px);color:#2a0a1a}
+.cover{background:repeating-linear-gradient(45deg,var(--yl) 0 22px,#e6b800 22px 44px);color:#0b1a3d}
 .cover .big{font-size:30px}
 .dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
@@ -66,14 +66,14 @@ main,.wrap{max-width:720px;margin:0 auto;padding:8px max(16px,4vw) 40px}
 .players button{background:transparent;border:2px solid var(--line);color:var(--ink);text-align:start;font-weight:800;overflow-wrap:anywhere}
 .players button.sel{background:var(--bg);border-color:var(--bg);color:#fff}
 .players button.out{text-decoration:line-through;opacity:.45;cursor:default}
-.players button.out.was{background:#1b0a12;color:var(--yl);opacity:1;text-decoration:none}
+.players button.out.was{background:#0a0f1f;color:var(--yl);opacity:1;text-decoration:none}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
 .acts .pri{background:var(--bg);color:#fff}
 .acts .tq{background:var(--tq);color:#fff}
 .msg{border-radius:16px;padding:14px 16px;margin-top:14px;font-weight:800;background:var(--line)}
 .msg.win{background:var(--tq);color:#fff}
-.msg.lose{background:#1b0a12;color:var(--yl)}
-.starter{display:inline-block;background:var(--yl);color:#2a0a1a;border-radius:12px;padding:6px 14px;font-weight:800;margin-top:6px}
+.msg.lose{background:#0a0f1f;color:var(--yl)}
+.starter{display:inline-block;background:var(--yl);color:#0b1a3d;border-radius:12px;padding:6px 14px;font-weight:800;margin-top:6px}
 .how{color:var(--on)}
 .how h2{font-size:28px;margin-bottom:12px}
 .how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
@@ -89,8 +89,8 @@ footer{color:var(--on);opacity:.8;text-align:center;font-size:14px;padding:0 16p
   <g id="flags"></g>
 </svg>
 <header>
-  <h1>Impostor latino</h1>
-  <p>Todos reciben la misma palabra… menos el impostor. Den pistas, sospechen y voten. ¡Que no los agarren de bobos!</p>
+  <h1>Impostor colombiano</h1>
+  <p>Todos reciben la misma palabra… menos el impostor. Den pistas, sospechen y voten. ¡Pilas, que no les den papaya!</p>
 </header>
 <main id="app"></main>
 <section class="how"><div class="wrap">
@@ -102,78 +102,95 @@ footer{color:var(--on);opacity:.8;text-align:center;font-size:14px;padding:0 16p
     <li>Discutan y voten. Si sacan al impostor, gana el grupo. Si el impostor adivina la palabra, gana él.</li>
   </ol>
 </div></section>
-<footer>Pásale el teléfono con la pantalla hacia abajo. Sin trampa, ¿eh?</footer>
+<footer>Pásale el teléfono con la pantalla hacia abajo. Sin trampa, ¿sí o qué?</footer>
 
 <script>
 {
 const DATA = {
   personajes: {n:"Personajes", w:[
-    ["El Chavo del 8","México"],["El Chapulín Colorado","México"],["Cantinflas","México"],["Frida Kahlo","México"],["Selena","México / EE. UU."],
-    ["Celia Cruz","Cuba"],["Shakira","Colombia"],["Gabriel García Márquez","Colombia"],["Mafalda","Argentina"],["Condorito","Chile"],
-    ["Pelé","Brasil"],["Maradona","Argentina"],["Messi","Argentina"],["Bad Bunny","Puerto Rico"],["Juan Gabriel","México"],
-    ["Don Ramón","México"],["La Chilindrina","México"],["Simón Bolívar","Venezuela"],["Vicente Fernández","México"],["Walter Mercado","Puerto Rico"],
-    ["Daddy Yankee","Puerto Rico"],["Chespirito","México"],["El Santo, el enmascarado de plata","México"],["Pablo Neruda","Chile"],["Thalía","México"]]},
+    ["Gabriel García Márquez","Aracataca, Magdalena"],["Shakira","Barranquilla"],["Carlos Vives","Santa Marta"],["Juanes","Medellín"],["Karol G","Medellín"],
+    ["J Balvin","Medellín"],["Maluma","Medellín"],["El Pibe Valderrama","Santa Marta"],["James Rodríguez","Cúcuta"],["Falcao","Santa Marta"],
+    ["Fernando Botero","Medellín"],["Betty la fea","Bogotá"],["Diomedes Díaz","La Guajira"],["Joe Arroyo","Cartagena"],["Totó la Momposina","Bolívar"],
+    ["Nairo Quintana","Boyacá"],["Egan Bernal","Cundinamarca"],["Mariana Pajón","Medellín"],["Caterine Ibargüen","Urabá, Antioquia"],["Sofía Vergara","Barranquilla"],
+    ["Silvestre Dangond","Valledupar"],["René Higuita","Medellín"],["Kid Pambelé","San Basilio de Palenque"],["Juan Valdez","Eje cafetero"],["Jaime Garzón","Bogotá"],
+    ["Juan Pablo Montoya","Bogotá"],["Fanny Mikey","Bogotá"],["Fonseca","Bogotá"]]},
   comidas: {n:"Comidas", w:[
-    ["Tacos al pastor","México"],["Arepa","Venezuela / Colombia"],["Empanadas","Argentina"],["Pupusas","El Salvador"],["Ceviche","Perú"],
-    ["Tamales","México / Centroamérica"],["Mole","México"],["Bandeja paisa","Colombia"],["Gallo pinto","Costa Rica / Nicaragua"],["Asado","Argentina / Uruguay"],
-    ["Feijoada","Brasil"],["Mofongo","Puerto Rico"],["Pozole","México"],["Lomo saltado","Perú"],["Choripán","Argentina"],
-    ["Tostones","Caribe"],["Chilaquiles","México"],["Pabellón criollo","Venezuela"],["Sancocho","Colombia / Rep. Dominicana"],["Elote","México"],
-    ["Baleadas","Honduras"],["Salteñas","Bolivia"],["Pan de bono","Colombia"],["Alfajores","Argentina"],["Tres leches","Latinoamérica"],
-    ["Churros","Latinoamérica"],["Quesadilla","México"],["Hallacas","Venezuela"],["Moros y cristianos","Cuba"],["Brigadeiro","Brasil"]]},
+    ["Bandeja paisa","Antioquia"],["Ajiaco","Bogotá"],["Arepa de huevo","Costa Caribe"],["Sancocho de gallina","Valle del Cauca"],["Lechona","Tolima"],
+    ["Tamal tolimense","Tolima"],["Empanadas","Todo el país"],["Pandebono","Valle del Cauca"],["Buñuelos","Todo el país"],["Natilla","Diciembre"],
+    ["Changua","Boyacá y Bogotá"],["Mote de queso","Córdoba y Sucre"],["Arroz con coco","Costa Caribe"],["Patacón","Todo el país"],["Posta negra","Cartagena"],
+    ["Mondongo","Antioquia"],["Fritanga","Bogotá"],["Chicharrón","Antioquia"],["Obleas con arequipe","Todo el país"],["Almojábana","Cundinamarca"],
+    ["Cholado","Cali"],["Mazamorra","Antioquia"],["Arepa boyacense","Boyacá"],["Mamona","Llanos Orientales"],["Hormigas culonas","Santander"],
+    ["Caldo de costilla","Bogotá"],["Chontaduro","Pacífico"],["Bocadillo veleño","Vélez, Santander"],["Arroz atollado","Valle del Cauca"],["Cazuela de mariscos","San Andrés"],
+    ["Pan de yuca","Valle del Cauca"],["Salpicón de frutas","Todo el país"],["Kibbeh (quibbe)","Barranquilla"],["Cuy asado","Nariño"]]},
   vehiculos: {n:"Vehículos", w:[
-    ["Vochito","México"],["Combi","México"],["Chiva rumbera","Colombia"],["Guagua","Cuba / Puerto Rico"],["Mototaxi","Perú"],
-    ["Trajinera","México"],["Colectivo","Argentina"],["Micro","Chile"],["Bicitaxi","Cuba"],["Teleférico","Bolivia"],
-    ["Jeep Willys","Colombia"],["Tsuru","México"],["Carreta","Latinoamérica"],["Burro","Latinoamérica"],["Lancha","Latinoamérica"],
-    ["Pickup con familia atrás","Latinoamérica"],["Carrito de paletas","México"],["Camión de mudanza con colchón amarrado","Latinoamérica"],["Bus chicken","Guatemala"],["Moto con cuatro personas","Latinoamérica"],
-    ["Taxi pirata","Latinoamérica"],["Metrobús","México"],["Panga","Centroamérica"],["Carro de bomberos","Latinoamérica"],["Lowrider","México / EE. UU."]]},
+    ["Chiva","Zonas rurales"],["Jeep Willys (yipao)","Eje cafetero"],["TransMilenio","Bogotá"],["Metro de Medellín","Medellín"],["Metrocable","Medellín"],
+    ["Buseta","Todo el país"],["Colectivo","Todo el país"],["Mototaxi","Costa Caribe"],["Bicitaxi","Bogotá"],["Moto con parrillero","Todo el país"],
+    ["Taxi amarillo","Todo el país"],["Burro","Zonas rurales"],["Tractomula","Carreteras"],["Lancha","Pacífico"],["Champa (canoa)","Pacífico"],
+    ["Brujita de San Cipriano","Valle del Cauca"],["Carretilla de frutas","Todo el país"],["Zorra (carreta de caballo)","Barrios"],["MIO","Cali"],["Transcaribe","Cartagena"],
+    ["Cable aéreo de Manizales","Caldas"],["Bicicleta de ruta","Boyacá"],["Planchón del río Magdalena","Río Magdalena"],["Caballo de paso fino","Antioquia"],["Tren turístico de la Sabana","Cundinamarca"]]},
   bebidas: {n:"Bebidas", w:[
-    ["Horchata","México"],["Mate","Argentina / Uruguay"],["Tequila","México"],["Pisco sour","Perú / Chile"],["Inca Kola","Perú"],
-    ["Agua de jamaica","México"],["Caipirinha","Brasil"],["Mojito","Cuba"],["Chicha morada","Perú"],["Champurrado","México"],
-    ["Café de olla","México"],["Coquito","Puerto Rico"],["Guaraná","Brasil"],["Tinto","Colombia"],["Aguapanela","Colombia"],
-    ["Michelada","México"],["Mezcal","México"],["Tepache","México"],["Fernet con Coca","Argentina"],["Malta","Caribe"],
-    ["Ron","Caribe"],["Chocolate caliente","Latinoamérica"],["Colombiana","Colombia"],["Tereré","Paraguay"],["Atole","México"]]},
+    ["Tinto","Todo el país"],["Aguapanela","Todo el país"],["Aguardiente","Antioquia"],["Ron Viejo de Caldas","Caldas"],["Colombiana","Todo el país"],
+    ["Pony Malta","Todo el país"],["Chocolate santafereño con queso","Bogotá"],["Avena","Costa Caribe"],["Lulada","Cali"],["Champús","Cali"],
+    ["Chicha","Boyacá y Cundinamarca"],["Guarapo","Zonas rurales"],["Refajo","Todo el país"],["Kumis","Todo el país"],["Jugo de lulo","Todo el país"],
+    ["Masato","Cundinamarca"],["Viche","Pacífico"],["Cerveza Águila","Costa Caribe"],["Sabajón","Boyacá"],["Canelazo","Altiplano"],
+    ["Limonada de coco","Cartagena"],["Agua de coco","Costa Caribe"],["Jugo de corozo","Costa Caribe"],["Café de origen","Eje cafetero"],["Postobón de manzana","Todo el país"]]},
   musica: {n:"Música y baile", w:[
-    ["Salsa","Caribe"],["Reggaetón","Puerto Rico"],["Cumbia","Colombia"],["Bachata","Rep. Dominicana"],["Merengue","Rep. Dominicana"],
-    ["Tango","Argentina"],["Mariachi","México"],["Samba","Brasil"],["Vallenato","Colombia"],["Bolero","Cuba"],
-    ["Corrido","México"],["Banda sinaloense","México"],["Son jarocho","México"],["Joropo","Venezuela"],["Bossa nova","Brasil"],
-    ["Marimba","Guatemala"],["Perreo","Puerto Rico"],["Maracas","Latinoamérica"],["Güiro","Caribe"],["Charango","Andes"],
-    ["Serenata","Latinoamérica"],["Karaoke familiar","Latinoamérica"],["Huapango","México"],["Tamborito","Panamá"],["Quebradita","México"]]},
+    ["Cumbia","Costa Caribe"],["Vallenato","Valledupar"],["Salsa caleña","Cali"],["Champeta","Cartagena"],["Bambuco","Región andina"],
+    ["Joropo llanero","Llanos Orientales"],["Currulao","Pacífico"],["Porro","Córdoba"],["Mapalé","Costa Caribe"],["Reggaetón paisa","Medellín"],
+    ["Carranga","Boyacá"],["Acordeón","Valledupar"],["Gaita de San Jacinto","Bolívar"],["Tiple","Región andina"],["Marimba de chonta","Pacífico"],
+    ["Guacharaca","Costa Caribe"],["Caja vallenata","Costa Caribe"],["Arpa llanera","Llanos Orientales"],["Picó","Barranquilla"],["Parranda vallenata","Costa Caribe"],
+    ["Música de despecho","Todo el país"],["Música popular de cantina","Antioquia"],["Pasillo","Región andina"],["Cumbiamba","Costa Caribe"],["Bullerengue","Costa Caribe"]]},
   lugares: {n:"Lugares", w:[
-    ["Machu Picchu","Perú"],["Chichén Itzá","México"],["Cristo Redentor","Brasil"],["Salar de Uyuni","Bolivia"],["Cataratas del Iguazú","Argentina / Brasil"],
-    ["La Habana","Cuba"],["Cartagena","Colombia"],["Xochimilco","México"],["Isla de Pascua","Chile"],["Canal de Panamá","Panamá"],
-    ["Teotihuacán","México"],["Patagonia","Argentina / Chile"],["Lago Titicaca","Perú / Bolivia"],["El Malecón","Cuba"],["Galápagos","Ecuador"],
-    ["Salto Ángel","Venezuela"],["Copacabana","Brasil"],["Tikal","Guatemala"],["El mercado","Latinoamérica"],["La tiendita de la esquina","Latinoamérica"],
-    ["El Zócalo","México"],["La Boca","Argentina"],["El Viejo San Juan","Puerto Rico"],["La playa","Latinoamérica"],["Casa de la abuela","Latinoamérica"]]},
+    ["Ciudad amurallada","Cartagena"],["Caño Cristales","Meta"],["Ciudad Perdida","Sierra Nevada"],["Monserrate","Bogotá"],["Piedra del Peñol","Guatapé, Antioquia"],
+    ["Valle de Cocora","Quindío"],["San Andrés","Caribe"],["Parque Tayrona","Magdalena"],["Desierto de la Tatacoa","Huila"],["Catedral de Sal","Zipaquirá"],
+    ["Comuna 13","Medellín"],["Villa de Leyva","Boyacá"],["Barichara","Santander"],["Salento","Quindío"],["Leticia","Amazonas"],
+    ["Cabo de la Vela","La Guajira"],["San Agustín","Huila"],["Laguna de Guatavita","Cundinamarca"],["Plaza de Bolívar","Bogotá"],["Mompox","Bolívar"],
+    ["Santuario de Las Lajas","Nariño"],["Parque del Café","Quindío"],["Getsemaní","Cartagena"],["Nuquí","Chocó"],["Cerro de las Tres Cruces","Cali"]]},
   futbol: {n:"Fútbol y deporte", w:[
-    ["Clásico","Latinoamérica"],["Copa América","Sudamérica"],["Barra brava","Argentina"],["La mano de Dios","Argentina"],["Chilena","Chile"],
-    ["Gol olímpico","Argentina"],["Cascarita","México"],["Fútbol de calle","Latinoamérica"],["Lucha libre","México"],["Béisbol","Caribe"],
-    ["Boxeo","Latinoamérica"],["Árbitro vendido","Latinoamérica"],["Penal","Latinoamérica"],["Camiseta del equipo","Latinoamérica"],["Estadio Azteca","México"],
-    ["Maracaná","Brasil"],["La Bombonera","Argentina"],["Grito de gol","Latinoamérica"],["Capoeira","Brasil"],["Charrería","México"]]},
+    ["Selección Colombia","Todo el país"],["Golazo de James en Brasil 2014","Mundial"],["Atlético Nacional","Medellín"],["Millonarios","Bogotá"],["América de Cali","Cali"],
+    ["Junior","Barranquilla"],["Estadio El Campín","Bogotá"],["Estadio Metropolitano","Barranquilla"],["Baile del gol","Selección"],["Camiseta amarilla","Selección"],
+    ["Escorpión de Higuita","Wembley, 1995"],["El 5-0 a Argentina","1993"],["Tejo","Boyacá"],["Bolirana","Todo el país"],["Microfútbol de barrio","Todo el país"],
+    ["Ciclovía dominical","Bogotá"],["Patinaje","Todo el país"],["Polla mundialista","Oficinas"],["Clásico paisa","Medellín"],["Tour de Francia","Ciclismo"],
+    ["Vuelta a Colombia","Ciclismo"],["Coleo","Llanos Orientales"]]},
   leyendas: {n:"Leyendas y mitos", w:[
-    ["La Llorona","México"],["El Chupacabras","Puerto Rico"],["El Cucuy","Latinoamérica"],["El Silbón","Venezuela / Colombia"],["La Patasola","Colombia"],
-    ["El Sombrerón","Guatemala"],["La Sayona","Venezuela"],["El Duende","Latinoamérica"],["El Nahual","México"],["La Tunda","Colombia / Ecuador"],
-    ["El Curupí","Paraguay"],["El Pombero","Paraguay / Argentina"],["La Ciguapa","Rep. Dominicana"],["Saci Pererê","Brasil"],["El Mohán","Colombia"],
-    ["El Cadejo","Centroamérica"],["La Mala Hora","Latinoamérica"],["Quetzalcóatl","México"],["El Dorado","Colombia"],["La Siguanaba","Centroamérica"]]},
-  objetos: {n:"Cosas de casa latina", w:[
-    ["Chancla voladora","Latinoamérica"],["Bolsa de bolsas","Latinoamérica"],["Tupper de mantequilla con frijoles","Latinoamérica"],["Vicks VapoRub","Latinoamérica"],["Molcajete","México"],
-    ["Comal","México"],["Olla express","Latinoamérica"],["Hamaca","Latinoamérica"],["Piñata","México"],["Virgen de Guadalupe","México"],
-    ["Fabuloso","Latinoamérica"],["Cobija de tigre","México"],["Sillón con plástico","Latinoamérica"],["Novela de las nueve","Latinoamérica"],["Galletas danesas con hilos","Latinoamérica"],
-    ["Escoba y trapeador","Latinoamérica"],["Calendario de la carnicería","Latinoamérica"],["Ruda en la puerta","Latinoamérica"],["Abanico","Latinoamérica"],["Termo de mate","Argentina / Uruguay"],
-    ["Ollita de café","Latinoamérica"],["Altar de muertos","México"],["Radio con la salsa a todo volumen","Caribe"],["Guayabera","Caribe"],["Sombrero vueltiao","Colombia"]]},
+    ["La Llorona","Todo el país"],["El Silbón","Llanos Orientales"],["La Patasola","Antioquia"],["La Madremonte","Región andina"],["El Mohán","Río Magdalena"],
+    ["La Tunda","Pacífico"],["El Hombre Caimán","Plato, Magdalena"],["La Muelona","Costa Caribe"],["El Sombrerón","Antioquia"],["El Duende","Todo el país"],
+    ["La Candileja","Llanos y Tolima"],["El Poira","Tolima y Huila"],["La Bola de fuego","Llanos Orientales"],["Bachué","Muiscas"],["Bochica","Muiscas"],
+    ["El Dorado","Guatavita"],["La Mohana","Tolima"],["El Pollo Maligno","Santander"],["El Cura sin cabeza","Todo el país"],["La Mula de tres patas","Costa Caribe"],
+    ["El Riviel","Costa Caribe"],["El Jinete sin cabeza","Región andina"]]},
+  novelas: {n:"Novelas y TV", w:[
+    ["Yo soy Betty, la fea","RCN"],["Pedro el Escamoso","Caracol"],["Café con aroma de mujer","RCN"],["Sábados Felices","Caracol"],["Pasión de gavilanes","Telemundo / Caracol"],
+    ["Padres e hijos","Caracol"],["Hasta que la plata nos separe","RCN"],["Nuevo rico, nuevo pobre","Caracol"],["Francisco el Matemático","RCN"],["La Pola","RCN"],
+    ["Diomedes, el Cacique de La Junta","RCN"],["Rafael Orozco, el ídolo","Caracol"],["Encanto","Película de Disney"],["El man es Germán","RCN"],["Dejémonos de vainas","TV colombiana"],
+    ["Los Reyes","RCN"],["La niña","Caracol"],["Noticiero de las 7","Todo el país"],["Oki Doki","TV infantil"],["Bichos (serie)","TV colombiana"]]},
+  animales: {n:"Animales", w:[
+    ["Cóndor de los Andes","Región andina"],["Oso de anteojos","Páramos"],["Chigüiro","Llanos Orientales"],["Guacamaya","Amazonía"],["Rana dorada","Chocó"],
+    ["Delfín rosado","Amazonas"],["Ballena jorobada","Pacífico"],["Hipopótamos del Magdalena","Magdalena Medio"],["Colibrí","Todo el país"],["Perezoso","Selva"],
+    ["Tití cabeciblanco","Costa Caribe"],["Jaguar","Selva"],["Babilla","Ríos y ciénagas"],["Tucán","Selva"],["Mono aullador","Selva"],
+    ["Gallito de roca","Andes"],["Danta","Amazonía"],["Iguana","Costa Caribe"],["Loro orejiamarillo","Quindío"],["Mariposa morpho","Selva"],
+    ["Manatí","Ciénagas"],["Gallina criolla","Fincas"]]},
+  objetos: {n:"Cosas y antojos", w:[
+    ["Mochila wayuu","La Guajira"],["Sombrero vueltiao","Córdoba"],["Ruana","Boyacá"],["Carriel","Antioquia"],["Alpargatas","Todo el país"],
+    ["Hamaca de San Jacinto","Bolívar"],["Totuma","Costa Caribe"],["Olla de barro de La Chamba","Tolima"],["Chiva de cerámica","Antioquia"],["Molinillo","Todo el país"],
+    ["Leche en bolsa","Todo el país"],["Pesebre","Diciembre"],["Pólvora de diciembre","Diciembre"],["Muñeco de año viejo","31 de diciembre"],["Billete de lotería","Todo el país"],
+    ["Álbum Panini","Mundial"],["Ponqué Ramo","Todo el país"],["Bon Bon Bum","Todo el país"],["Chocoramo","Todo el país"],["Papas Margarita","Todo el país"],
+    ["Arequipe","Todo el país"],["Bocadillo con queso","Todo el país"],["Chancla","Casa de la mamá"],["Bolsa de bolsas","Cocina"],["Vela para la Virgen","Casa de la abuela"]]},
   fiestas: {n:"Fiestas y tradiciones", w:[
-    ["Día de Muertos","México"],["Quinceañera","Latinoamérica"],["Carnaval de Río","Brasil"],["Posadas","México"],["Inti Raymi","Perú"],
-    ["Carnaval de Barranquilla","Colombia"],["Feria de las Flores","Colombia"],["Noche Buena","Latinoamérica"],["Día de Reyes","Latinoamérica"],["Rosca de Reyes","México"],
-    ["Grito de Independencia","México"],["Bautizo","Latinoamérica"],["Fiesta patronal","Latinoamérica"],["Parrandas navideñas","Puerto Rico"],["Las doce uvas","Latinoamérica"],
-    ["Hora loca","Latinoamérica"],["Fiestas Patrias","Chile"],["Guelaguetza","México"],["Carnaval de Oruro","Bolivia"],["Velorio con café","Latinoamérica"]]},
+    ["Carnaval de Barranquilla","Barranquilla"],["Feria de las Flores","Medellín"],["Feria de Cali","Cali"],["Carnaval de Negros y Blancos","Pasto"],["Festival de la Leyenda Vallenata","Valledupar"],
+    ["Novena de aguinaldos","Diciembre"],["Día de las velitas","7 de diciembre"],["Fiestas de San Pacho","Quibdó"],["Festival Petronio Álvarez","Cali"],["Reinado de belleza","Cartagena"],
+    ["Semana Santa de Popayán","Cauca"],["Rock al Parque","Bogotá"],["Quema del año viejo","31 de diciembre"],["Amor y amistad","Septiembre"],["Paseo de olla","Ríos y quebradas"],
+    ["Puente festivo","Todo el país"],["Festival del Joropo","Villavicencio"],["Fiestas de San Pedro","Neiva"],["Carnaval del Diablo","Riosucio, Caldas"],["Desfile de silleteros","Medellín"],
+    ["Primera comunión","Todo el país"],["Las doce uvas","31 de diciembre"]]},
   dichos: {n:"Dichos y expresiones", w:[
-    ["¡Ay, caramba!","Latinoamérica"],["¿Qué onda?","México"],["Chévere","Venezuela / Caribe"],["Bacán","Chile / Perú"],["Parcero","Colombia"],
-    ["Che","Argentina"],["Pura vida","Costa Rica"],["Wepa","Puerto Rico"],["Ahorita","México"],["Chamba","Latinoamérica"],
-    ["No manches","México"],["Qué chimba","Colombia"],["Boludo","Argentina"],["Pana","Venezuela / Caribe"],["Mijo","Latinoamérica"],
-    ["Guácala","México"],["Al chile","México"],["Cachai","Chile"],["Tuanis","Costa Rica"],["Vaina","Venezuela / Colombia"],
-    ["Camarón que se duerme se lo lleva la corriente","Latinoamérica"],["Más vale tarde que nunca","Latinoamérica"],["Bochinche","Caribe"],["Pucha","Latinoamérica"],["Ya merito","México"]]}
+    ["Parce","Medellín"],["Bacano","Todo el país"],["Qué chimba","Todo el país"],["Berraco","Todo el país"],["Hágale pues","Antioquia"],
+    ["¡Ave María, pues!","Antioquia"],["Sumercé","Boyacá y Bogotá"],["Guayabo","Todo el país"],["Rumbear","Todo el país"],["Camellar","Todo el país"],
+    ["Chino","Bogotá"],["Pelao","Costa Caribe"],["¡Ajá!","Costa Caribe"],["¡Eche!","Costa Caribe"],["Mi llave","Costa Caribe"],
+    ["Qué boleta","Bogotá"],["Dar papaya","Todo el país"],["Mamar gallo","Costa Caribe"],["Vaina","Todo el país"],["Pola","Bogotá"],
+    ["Ñapa","Todo el país"],["Echar los perros","Todo el país"],["Quedar en la olla","Todo el país"],["¿Quiubo?","Todo el país"],["Me tiene mamado","Todo el país"],
+    ["A la orden","Mercados"],["Póngale la firma","Todo el país"]]}
 };
 
-const KEY = "impostor-latino-v1";
+const KEY = "impostor-colombiano-v1";
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
@@ -186,7 +203,7 @@ let S = {
   n: saved.n || 5,
   imp: saved.imp || 1,
   names: saved.names || [],
-  cats: saved.cats || ["personajes","comidas","vehiculos","bebidas"],
+  cats: saved.cats || ["personajes","comidas","vehiculos","dichos"],
   hint: saved.hint ?? true,
   mins: saved.mins ?? 3,
   used: saved.used || [],
@@ -374,12 +391,10 @@ app.addEventListener("change", e => {
   if (t.id === "hint") { S.hint = t.checked; save(); }
 });
 
-// papel picado
-const cols = ["#ffc72c","#00c2b8","#ffffff","#7be0ff","#ff8a3d","#b8f25c"];
+// banderines tricolor
 $("#flags").innerHTML = Array.from({length: 12}, (_, i) => {
-  const x = i * 60 + 6, y = 4 + Math.sin((i + .5) / 12 * Math.PI) * 13;
-  return `<g transform="translate(${x} ${y})"><path d="M0 0h48v40l-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8z" fill="${cols[i % cols.length]}"/>
-    <circle cx="24" cy="18" r="6" fill="var(--bg)"/><path d="M10 8h6v4h-6zM32 8h6v4h-6zM14 30l4 4 4-4M26 30l4 4 4-4" fill="var(--bg)" stroke="var(--bg)" stroke-width="1.5"/></g>`;
+  const x = i * 60 + 8, y = 4 + Math.sin((i + .5) / 12 * Math.PI) * 13;
+  return `<g transform="translate(${x} ${y})"><path d="M0 0h44v38l-22 10-22-10z" fill="#fff"/><path d="M2 2h40v18H2z" fill="#fcd116"/><path d="M2 20h40v9H2z" fill="#003893"/><path d="M2 29h40v8l-20 9-20-9z" fill="#ce1126"/></g>`;
 }).join("");
 
 const H = window.claude?.hot;
