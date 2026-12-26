@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impostor latino</title>
+<meta name="claude:search" content="Juego de fiesta tipo impostor para jugar pasando el teléfono: todos reciben la misma palabra secreta menos el impostor, que debe disimular. Categorías latinas: personajes, comidas, vehículos, bebidas, música, lugares, fútbol, leyendas y dichos. Se elige el número de jugadores e impostores, con temporizador y votación. Estilo de fiesta con papel picado en rosa mexicano, turquesa y amarillo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#d4006f,#2b0619);--bg2:light-dark(#b0005c,#1d0411);
+--card:light-dark(#fffaf0,#3d0d26);--ink:light-dark(#2a0a1a,#fff1f7);--soft:light-dark(#7a4560,#e7b8cd);
+--tq:light-dark(#00a19a,#19c3b9);--yl:#ffc72c;--line:light-dark(#f0dccb,#5a1c3c);--on:#fff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 18px;font-weight:800}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--yl);outline-offset:2px}
+.pp{display:block;width:100%;height:64px}
+header{color:var(--on);text-align:center;padding:4px 16px 10px}
+header h1{font-size:clamp(36px,8vw,52px);text-shadow:3px 3px 0 var(--bg2)}
+header p{margin:4px auto 0;max-width:34em;opacity:.92}
+main,.wrap{max-width:720px;margin:0 auto;padding:8px max(16px,4vw) 40px}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,28px);box-shadow:0 8px 0 var(--bg2);margin-bottom:22px}
+.card h2{font-size:26px;margin-bottom:12px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.row+.row{margin-top:14px}
+.lbl{flex:1 1 180px;font-weight:800}
+.lbl small{display:block;font-weight:500;color:var(--soft)}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;padding:0;background:var(--tq);color:#fff;font-size:24px}
+.step output{min-width:48px;text-align:center;font:30px "Lilita One",sans-serif}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:14px}
+.names input{width:100%;min-height:46px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:transparent;color:var(--ink);font-size:16px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.cats label{display:flex;gap:8px;align-items:center;border:2px solid var(--line);border-radius:14px;padding:10px 12px;font-weight:800;cursor:pointer;min-height:48px}
+.cats label:has(input:checked){background:var(--tq);border-color:var(--tq);color:#fff}
+.cats input{width:20px;height:20px;accent-color:var(--yl)}
+.tog{display:flex;gap:10px;align-items:center;font-weight:700;margin-top:12px;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--tq)}
+.go{width:100%;background:var(--yl);color:#2a0a1a;font:28px "Lilita One",sans-serif;min-height:64px;box-shadow:0 6px 0 #c98f00}
+.go:active{transform:translateY(4px);box-shadow:0 2px 0 #c98f00}
+.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.err{color:#c4002f;font-weight:800;min-height:1.5em;margin:8px 0 0}
+:root[data-theme=dark] .err{color:var(--yl)}
+.stage{text-align:center}
+.who{font-size:clamp(34px,9vw,48px);margin:6px 0 4px}
+.prog{color:var(--soft);font-weight:700}
+.secret{margin:20px auto;max-width:440px;border-radius:24px;padding:30px 18px;min-height:230px;display:grid;place-content:center;gap:8px;background:var(--tq);color:#fff;position:relative;overflow:hidden}
+.secret.imp{background:#1b0a12;color:var(--yl)}
+.secret .big{font-size:clamp(34px,9vw,50px);overflow-wrap:anywhere}
+.secret .tag{font-weight:800;opacity:.9}
+.cover{background:repeating-linear-gradient(45deg,var(--yl) 0 22px,#ffb000 22px 44px);color:#2a0a1a}
+.cover .big{font-size:30px}
+.dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--tq)}
+.timer{font:clamp(56px,16vw,88px) "Lilita One",sans-serif;color:var(--bg);margin:8px 0}
+:root[data-theme=dark] .timer{color:var(--yl)}
+.timer.low{color:#e0001b}
+.players{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:14px 0}
+.players button{background:transparent;border:2px solid var(--line);color:var(--ink);text-align:start;font-weight:800;overflow-wrap:anywhere}
+.players button.sel{background:var(--bg);border-color:var(--bg);color:#fff}
+.players button.out{text-decoration:line-through;opacity:.45;cursor:default}
+.players button.out.was{background:#1b0a12;color:var(--yl);opacity:1;text-decoration:none}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;margin-top:10px}
+.acts .pri{background:var(--bg);color:#fff}
+.acts .tq{background:var(--tq);color:#fff}
+.msg{border-radius:16px;padding:14px 16px;margin-top:14px;font-weight:800;background:var(--line)}
+.msg.win{background:var(--tq);color:#fff}
+.msg.lose{background:#1b0a12;color:var(--yl)}
+.starter{display:inline-block;background:var(--yl);color:#2a0a1a;border-radius:12px;padding:6px 14px;font-weight:800;margin-top:6px}
+.how{color:var(--on)}
+.how h2{font-size:28px;margin-bottom:12px}
+.how ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;padding:0;margin:0;list-style:none;counter-reset:s}
+.how li{background:var(--bg2);border-radius:16px;padding:14px 16px;counter-increment:s}
+.how li::before{content:counter(s);display:block;font:30px "Lilita One",sans-serif;color:var(--yl)}
+footer{color:var(--on);opacity:.8;text-align:center;font-size:14px;padding:0 16px 28px}
+@media (prefers-reduced-motion:no-preference){.pop{animation:pop .25s ease-out}@keyframes pop{from{transform:scale(.92);opacity:0}}}
+</style>
+</head>
+<body>
+<svg class="pp" viewBox="0 0 720 64" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 4 Q360 18 720 4" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+  <g id="flags"></g>
+</svg>
+<header>
+  <h1>Impostor latino</h1>
+  <p>Todos reciben la misma palabra… menos el impostor. Den pistas, sospechen y voten. ¡Que no los agarren de bobos!</p>
+</header>
+<main id="app"></main>
+<section class="how"><div class="wrap">
+  <h2>Cómo se juega</h2>
+  <ol>
+    <li>Elijan cuántos son, cuántos impostores y las categorías.</li>
+    <li>Pasen el teléfono: cada quien ve su palabra en secreto y la oculta.</li>
+    <li>Por turnos, cada uno dice una palabra o pista relacionada, sin decirla tal cual.</li>
+    <li>Discutan y voten. Si sacan al impostor, gana el grupo. Si el impostor adivina la palabra, gana él.</li>
+  </ol>
+</div></section>
+<footer>Pásale el teléfono con la pantalla hacia abajo. Sin trampa, ¿eh?</footer>
+
+<script>
+{
+const DATA = {
+  personajes: {n:"Personajes", w:[
+    ["El Chavo del 8","México"],["El Chapulín Colorado","México"],["Cantinflas","México"],["Frida Kahlo","México"],["Selena","México / EE. UU."],
+    ["Celia Cruz","Cuba"],["Shakira","Colombia"],["Gabriel García Márquez","Colombia"],["Mafalda","Argentina"],["Condorito","Chile"],
+    ["Pelé","Brasil"],["Maradona","Argentina"],["Messi","Argentina"],["Bad Bunny","Puerto Rico"],["Juan Gabriel","México"],
+    ["Don Ramón","México"],["La Chilindrina","México"],["Simón Bolívar","Venezuela"],["Vicente Fernández","México"],["Walter Mercado","Puerto Rico"],
+    ["Daddy Yankee","Puerto Rico"],["Chespirito","México"],["El Santo, el enmascarado de plata","México"],["Pablo Neruda","Chile"],["Thalía","México"]]},
+  comidas: {n:"Comidas", w:[
+    ["Tacos al pastor","México"],["Arepa","Venezuela / Colombia"],["Empanadas","Argentina"],["Pupusas","El Salvador"],["Ceviche","Perú"],
+    ["Tamales","México / Centroamérica"],["Mole","México"],["Bandeja paisa","Colombia"],["Gallo pinto","Costa Rica / Nicaragua"],["Asado","Argentina / Uruguay"],
+    ["Feijoada","Brasil"],["Mofongo","Puerto Rico"],["Pozole","México"],["Lomo saltado","Perú"],["Choripán","Argentina"],
+    ["Tostones","Caribe"],["Chilaquiles","México"],["Pabellón criollo","Venezuela"],["Sancocho","Colombia / Rep. Dominicana"],["Elote","México"],
+    ["Baleadas","Honduras"],["Salteñas","Bolivia"],["Pan de bono","Colombia"],["Alfajores","Argentina"],["Tres leches","Latinoamérica"],
+    ["Churros","Latinoamérica"],["Quesadilla","México"],["Hallacas","Venezuela"],["Moros y cristianos","Cuba"],["Brigadeiro","Brasil"]]},
+  vehiculos: {n:"Vehículos", w:[
+    ["Vochito","México"],["Combi","México"],["Chiva rumbera","Colombia"],["Guagua","Cuba / Puerto Rico"],["Mototaxi","Perú"],
+    ["Trajinera","México"],["Colectivo","Argentina"],["Micro","Chile"],["Bicitaxi","Cuba"],["Teleférico","Bolivia"],
+    ["Jeep Willys","Colombia"],["Tsuru","México"],["Carreta","Latinoamérica"],["Burro","Latinoamérica"],["Lancha","Latinoamérica"],
+    ["Pickup con familia atrás","Latinoamérica"],["Carrito de paletas","México"],["Camión de mudanza con colchón amarrado","Latinoamérica"],["Bus chicken","Guatemala"],["Moto con cuatro personas","Latinoamérica"],
+    ["Taxi pirata","Latinoamérica"],["Metrobús","México"],["Panga","Centroamérica"],["Carro de bomberos","Latinoamérica"],["Lowrider","México / EE. UU."]]},
+  bebidas: {n:"Bebidas", w:[
+    ["Horchata","México"],["Mate","Argentina / Uruguay"],["Tequila","México"],["Pisco sour","Perú / Chile"],["Inca Kola","Perú"],
+    ["Agua de jamaica","México"],["Caipirinha","Brasil"],["Mojito","Cuba"],["Chicha morada","Perú"],["Champurrado","México"],
+    ["Café de olla","México"],["Coquito","Puerto Rico"],["Guaraná","Brasil"],["Tinto","Colombia"],["Aguapanela","Colombia"],
+    ["Michelada","México"],["Mezcal","México"],["Tepache","México"],["Fernet con Coca","Argentina"],["Malta","Caribe"],
+    ["Ron","Caribe"],["Chocolate caliente","Latinoamérica"],["Colombiana","Colombia"],["Tereré","Paraguay"],["Atole","México"]]},
+  musica: {n:"Música y baile", w:[
+    ["Salsa","Caribe"],["Reggaetón","Puerto Rico"],["Cumbia","Colombia"],["Bachata","Rep. Dominicana"],["Merengue","Rep. Dominicana"],
+    ["Tango","Argentina"],["Mariachi","México"],["Samba","Brasil"],["Vallenato","Colombia"],["Bolero","Cuba"],
+    ["Corrido","México"],["Banda sinaloense","México"],["Son jarocho","México"],["Joropo","Venezuela"],["Bossa nova","Brasil"],
+    ["Marimba","Guatemala"],["Perreo","Puerto Rico"],["Maracas","Latinoamérica"],["Güiro","Caribe"],["Charango","Andes"],
+    ["Serenata","Latinoamérica"],["Karaoke familiar","Latinoamérica"],["Huapango","México"],["Tamborito","Panamá"],["Quebradita","México"]]},
+  lugares: {n:"Lugares", w:[
+    ["Machu Picchu","Perú"],["Chichén Itzá","México"],["Cristo Redentor","Brasil"],["Salar de Uyuni","Bolivia"],["Cataratas del Iguazú","Argentina / Brasil"],
+    ["La Habana","Cuba"],["Cartagena","Colombia"],["Xochimilco","México"],["Isla de Pascua","Chile"],["Canal de Panamá","Panamá"],
+    ["Teotihuacán","México"],["Patagonia","Argentina / Chile"],["Lago Titicaca","Perú / Bolivia"],["El Malecón","Cuba"],["Galápagos","Ecuador"],
+    ["Salto Ángel","Venezuela"],["Copacabana","Brasil"],["Tikal","Guatemala"],["El mercado","Latinoamérica"],["La tiendita de la esquina","Latinoamérica"],
+    ["El Zócalo","México"],["La Boca","Argentina"],["El Viejo San Juan","Puerto Rico"],["La playa","Latinoamérica"],["Casa de la abuela","Latinoamérica"]]},
+  futbol: {n:"Fútbol y deporte", w:[
+    ["Clásico","Latinoamérica"],["Copa América","Sudamérica"],["Barra brava","Argentina"],["La mano de Dios","Argentina"],["Chilena","Chile"],
+    ["Gol olímpico","Argentina"],["Cascarita","México"],["Fútbol de calle","Latinoamérica"],["Lucha libre","México"],["Béisbol","Caribe"],
+    ["Boxeo","Latinoamérica"],["Árbitro vendido","Latinoamérica"],["Penal","Latinoamérica"],["Camiseta del equipo","Latinoamérica"],["Estadio Azteca","México"],
+    ["Maracaná","Brasil"],["La Bombonera","Argentina"],["Grito de gol","Latinoamérica"],["Capoeira","Brasil"],["Charrería","México"]]},
+  leyendas: {n:"Leyendas y mitos", w:[
+    ["La Llorona","México"],["El Chupacabras","Puerto Rico"],["El Cucuy","Latinoamérica"],["El Silbón","Venezuela / Colombia"],["La Patasola","Colombia"],
+    ["El Sombrerón","Guatemala"],["La Sayona","Venezuela"],["El Duende","Latinoamérica"],["El Nahual","México"],["La Tunda","Colombia / Ecuador"],
+    ["El Curupí","Paraguay"],["El Pombero","Paraguay / Argentina"],["La Ciguapa","Rep. Dominicana"],["Saci Pererê","Brasil"],["El Mohán","Colombia"],
+    ["El Cadejo","Centroamérica"],["La Mala Hora","Latinoamérica"],["Quetzalcóatl","México"],["El Dorado","Colombia"],["La Siguanaba","Centroamérica"]]},
+  objetos: {n:"Cosas de casa latina", w:[
+    ["Chancla voladora","Latinoamérica"],["Bolsa de bolsas","Latinoamérica"],["Tupper de mantequilla con frijoles","Latinoamérica"],["Vicks VapoRub","Latinoamérica"],["Molcajete","México"],
+    ["Comal","México"],["Olla express","Latinoamérica"],["Hamaca","Latinoamérica"],["Piñata","México"],["Virgen de Guadalupe","México"],
+    ["Fabuloso","Latinoamérica"],["Cobija de tigre","México"],["Sillón con plástico","Latinoamérica"],["Novela de las nueve","Latinoamérica"],["Galletas danesas con hilos","Latinoamérica"],
+    ["Escoba y trapeador","Latinoamérica"],["Calendario de la carnicería","Latinoamérica"],["Ruda en la puerta","Latinoamérica"],["Abanico","Latinoamérica"],["Termo de mate","Argentina / Uruguay"],
+    ["Ollita de café","Latinoamérica"],["Altar de muertos","México"],["Radio con la salsa a todo volumen","Caribe"],["Guayabera","Caribe"],["Sombrero vueltiao","Colombia"]]},
+  fiestas: {n:"Fiestas y tradiciones", w:[
+    ["Día de Muertos","México"],["Quinceañera","Latinoamérica"],["Carnaval de Río","Brasil"],["Posadas","México"],["Inti Raymi","Perú"],
+    ["Carnaval de Barranquilla","Colombia"],["Feria de las Flores","Colombia"],["Noche Buena","Latinoamérica"],["Día de Reyes","Latinoamérica"],["Rosca de Reyes","México"],
+    ["Grito de Independencia","México"],["Bautizo","Latinoamérica"],["Fiesta patronal","Latinoamérica"],["Parrandas navideñas","Puerto Rico"],["Las doce uvas","Latinoamérica"],
+    ["Hora loca","Latinoamérica"],["Fiestas Patrias","Chile"],["Guelaguetza","México"],["Carnaval de Oruro","Bolivia"],["Velorio con café","Latinoamérica"]]},
+  dichos: {n:"Dichos y expresiones", w:[
+    ["¡Ay, caramba!","Latinoamérica"],["¿Qué onda?","México"],["Chévere","Venezuela / Caribe"],["Bacán","Chile / Perú"],["Parcero","Colombia"],
+    ["Che","Argentina"],["Pura vida","Costa Rica"],["Wepa","Puerto Rico"],["Ahorita","México"],["Chamba","Latinoamérica"],
+    ["No manches","México"],["Qué chimba","Colombia"],["Boludo","Argentina"],["Pana","Venezuela / Caribe"],["Mijo","Latinoamérica"],
+    ["Guácala","México"],["Al chile","México"],["Cachai","Chile"],["Tuanis","Costa Rica"],["Vaina","Venezuela / Colombia"],
+    ["Camarón que se duerme se lo lleva la corriente","Latinoamérica"],["Más vale tarde que nunca","Latinoamérica"],["Bochinche","Caribe"],["Pucha","Latinoamérica"],["Ya merito","México"]]}
+};
+
+const KEY = "impostor-latino-v1";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rnd = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] % n; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+let S = {
+  screen: "setup",
+  n: saved.n || 5,
+  imp: saved.imp || 1,
+  names: saved.names || [],
+  cats: saved.cats || ["personajes","comidas","vehiculos","bebidas"],
+  hint: saved.hint ?? true,
+  mins: saved.mins ?? 3,
+  used: saved.used || [],
+  g: null
+};
+let tick = null, lastKey = "";
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({n:S.n, imp:S.imp, names:S.names, cats:S.cats, hint:S.hint, mins:S.mins, used:S.used.slice(-150)})); } catch (e) {}
+}
+const nameOf = i => (S.names[i] || "").trim() || "Jugador " + (i + 1);
+const maxImp = () => Math.max(1, Math.floor((S.n - 1) / 2));
+
+function render() {
+  clearInterval(tick);
+  const app = $("#app");
+  app.innerHTML = ({setup: vSetup, reveal: vReveal, play: vPlay})[S.screen]();
+  const key = [S.screen, S.g?.word, S.g?.idx, S.g?.shown, !!S.g?.over].join("|");
+  if (key === lastKey) app.querySelectorAll(".pop").forEach(e => e.classList.remove("pop"));
+  lastKey = key;
+  if (S.screen === "play" && S.g.end && !S.g.over) { tick = setInterval(upTimer, 250); upTimer(); }
+}
+
+function vSetup() {
+  S.imp = Math.min(S.imp, maxImp());
+  const names = Array.from({length: S.n}, (_, i) =>
+    `<input id="nm${i}" data-i="${i}" placeholder="Jugador ${i + 1}" value="${esc(S.names[i] || "")}" maxlength="20" autocomplete="off" aria-label="Nombre del jugador ${i + 1}">`).join("");
+  const cats = Object.entries(DATA).map(([k, c]) =>
+    `<label><input type="checkbox" id="c-${k}" data-c="${k}" ${S.cats.includes(k) ? "checked" : ""}>${c.n}</label>`).join("");
+  return `
+  <section class="card pop">
+    <h2>¿Cuántos van a jugar?</h2>
+    <div class="row">
+      <div class="lbl">Jugadores<small>De 3 a 20</small></div>
+      <div class="step"><button data-a="n-" aria-label="Menos jugadores">−</button><output>${S.n}</output><button data-a="n+" aria-label="Más jugadores">+</button></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Impostores<small>Máximo ${maxImp()} con ${S.n} jugadores</small></div>
+      <div class="step"><button data-a="i-" aria-label="Menos impostores">−</button><output>${S.imp}</output><button data-a="i+" aria-label="Más impostores">+</button></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Tiempo para discutir<small>${S.mins ? S.mins + " min" : "Sin límite"}</small></div>
+      <div class="step"><button data-a="t-" aria-label="Menos tiempo">−</button><output>${S.mins || "∞"}</output><button data-a="t+" aria-label="Más tiempo">+</button></div>
+    </div>
+    <div class="names">${names}</div>
+  </section>
+  <section class="card">
+    <h2>Categorías</h2>
+    <div class="cats">${cats}</div>
+    <label class="tog"><input type="checkbox" id="hint" ${S.hint ? "checked" : ""}>Darle al impostor la categoría como pista</label>
+    <p class="err" id="err"></p>
+    <button class="go" data-a="start">¡A jugar!</button>
+  </section>`;
+}
+
+function vReveal() {
+  const g = S.g, i = g.idx, isImp = g.imps.includes(i);
+  const dots = Array.from({length: S.n}, (_, k) => `<i class="${k < i ? "on" : ""}"></i>`).join("");
+  let box;
+  if (!g.shown) {
+    box = `<div class="secret cover pop"><div class="big">Toca para ver tu palabra</div><div class="tag">Que nadie más mire</div></div>
+           <button class="go" data-a="show">Ver mi palabra</button>`;
+  } else if (isImp) {
+    box = `<div class="secret imp pop"><div class="tag">Tú eres</div><div class="big">EL IMPOSTOR</div>
+           <div class="tag">${S.hint ? "Pista: la categoría es " + esc(DATA[g.cat].n) : "Escucha bien y disimula"}</div>
+           ${S.imp > 1 ? `<div class="tag">Hay ${S.imp} impostores en total</div>` : ""}</div>
+           <button class="go" data-a="hide">Listo, ocultar</button>`;
+  } else {
+    box = `<div class="secret pop"><div class="tag">${esc(DATA[g.cat].n)}</div><div class="big">${esc(g.word)}</div><div class="tag">${esc(g.from)}</div></div>
+           <button class="go" data-a="hide">Listo, ocultar</button>`;
+  }
+  return `<section class="card stage">
+    <div class="prog">Jugador ${i + 1} de ${S.n}</div>
+    <h2 class="who">${g.shown ? esc(nameOf(i)) : "Pásale el teléfono a " + esc(nameOf(i))}</h2>
+    <div class="dots" aria-hidden="true">${dots}</div>
+    ${box}
+  </section>`;
+}
+
+function vPlay() {
+  const g = S.g;
+  const alive = i => !g.out.includes(i);
+  const players = Array.from({length: S.n}, (_, i) => {
+    const o = !alive(i), was = o && g.imps.includes(i);
+    return `<button data-p="${i}" class="${o ? "out" : ""} ${was ? "was" : ""} ${g.sel === i ? "sel" : ""}" ${o || g.over ? "disabled" : ""}>${esc(nameOf(i))}${was ? " · impostor" : ""}</button>`;
+  }).join("");
+  const res = g.over ? `<div class="msg ${g.over === "crew" ? "win" : "lose"}">${g.over === "crew"
+      ? "¡Ganó el grupo! Atraparon a " + (S.imp > 1 ? "todos los impostores" : "el impostor") + "."
+      : "¡Ganó el impostor! " + esc(g.imps.map(nameOf).join(" y ")) + (S.imp > 1 ? " eran los impostores." : " era el impostor.")}
+      <br>La palabra era: <strong>${esc(g.word)}</strong> (${esc(DATA[g.cat].n)})</div>` : "";
+  return `<section class="card stage pop">
+    <div class="prog">${esc(DATA[g.cat].n)} · ${S.imp} impostor${S.imp > 1 ? "es" : ""} entre ${S.n}</div>
+    <h2 class="who">¡A dar pistas!</h2>
+    <div>Empieza <span class="starter">${esc(nameOf(g.start))}</span> y siguen a su derecha.</div>
+    ${g.end ? `<div class="timer" id="timer" aria-live="polite">${S.mins}:00</div>` : ""}
+    ${res}
+  </section>
+  <section class="card">
+    <h2>${g.over ? "Resultado" : "¿Quién es el impostor?"}</h2>
+    <p style="margin:0;color:var(--soft)">${g.over ? "Jueguen otra con la misma gente o cambien la configuración." : "Toquen al sospechoso más votado y expúlsenlo."}</p>
+    ${g.note ? `<div class="msg">${g.note}</div>` : ""}
+    <div class="players">${players}</div>
+    <div class="acts">
+      ${g.over ? "" : `<button class="pri" data-a="vote" ${g.sel == null ? "disabled" : ""}>Expulsar${g.sel != null ? " a " + esc(nameOf(g.sel)) : ""}</button>
+      <button class="tq" data-a="guessed">El impostor adivinó la palabra</button>
+      <button class="ghost" data-a="reveal">Revelar todo</button>`}
+      <button class="${g.over ? "pri" : "ghost"}" data-a="again">Otra ronda</button>
+      <button class="ghost" data-a="setup">Cambiar configuración</button>
+    </div>
+  </section>`;
+}
+
+function upTimer() {
+  const el = $("#timer"); if (!el || !S.g) return;
+  const left = Math.max(0, Math.ceil((S.g.end - Date.now()) / 1000));
+  el.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  el.classList.toggle("low", left <= 15);
+  if (!left) { clearInterval(tick); el.textContent = "¡Tiempo! A votar"; }
+}
+
+function newRound() {
+  const pool = [];
+  S.cats.forEach(c => DATA[c].w.forEach(([w, f]) => pool.push({c, w, f})));
+  let fresh = pool.filter(p => !S.used.includes(p.w));
+  if (!fresh.length) { S.used = []; fresh = pool; }
+  const pick = fresh[rnd(fresh.length)];
+  S.used.push(pick.w);
+  S.g = { word: pick.w, cat: pick.c, from: pick.f, imps: shuffle([...Array(S.n).keys()]).slice(0, S.imp),
+          idx: 0, shown: false, start: rnd(S.n), out: [], sel: null, over: null, note: "", end: 0 };
+  S.screen = "reveal";
+  save(); render();
+}
+
+function check() {
+  const g = S.g;
+  const impsLeft = g.imps.filter(i => !g.out.includes(i)).length;
+  const crewLeft = S.n - g.out.length - impsLeft;
+  if (!impsLeft) g.over = "crew";
+  else if (impsLeft >= crewLeft) g.over = "imp";
+}
+
+function act(a) {
+  const g = S.g;
+  if (a === "n-" || a === "n+") { S.n = Math.min(20, Math.max(3, S.n + (a === "n+" ? 1 : -1))); save(); return render(); }
+  if (a === "i-" || a === "i+") { S.imp = Math.min(maxImp(), Math.max(1, S.imp + (a === "i+" ? 1 : -1))); save(); return render(); }
+  if (a === "t-" || a === "t+") { S.mins = Math.min(10, Math.max(0, S.mins + (a === "t+" ? 1 : -1))); save(); return render(); }
+  if (a === "start") {
+    if (!S.cats.length) { $("#err").textContent = "Elijan al menos una categoría."; return; }
+    return newRound();
+  }
+  if (a === "show") { g.shown = true; return render(); }
+  if (a === "hide") {
+    g.shown = false; g.idx++;
+    if (g.idx >= S.n) { S.screen = "play"; g.end = S.mins ? Date.now() + S.mins * 60000 : 0; }
+    window.scrollTo(0, 0); return render();
+  }
+  if (a === "vote" && g.sel != null) {
+    const p = g.sel; g.out.push(p); g.sel = null;
+    const was = g.imps.includes(p);
+    check();
+    g.note = was ? `${esc(nameOf(p))} sí era impostor.` : `${esc(nameOf(p))} era inocente. ¡Ups!`;
+    if (!g.over && was) g.note += " Pero todavía queda otro…";
+    if (g.over) g.note = "";
+    return render();
+  }
+  if (a === "guessed") { g.over = "imp"; g.note = ""; return render(); }
+  if (a === "reveal") { g.over = g.out.length && g.imps.every(i => g.out.includes(i)) ? "crew" : "imp"; g.note = ""; return render(); }
+  if (a === "again") return newRound();
+  if (a === "setup") { S.screen = "setup"; S.g = null; return render(); }
+}
+
+const app = $("#app");
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.p != null) { const p = +b.dataset.p; S.g.sel = S.g.sel === p ? null : p; return render(); }
+  if (b.dataset.a) act(b.dataset.a);
+});
+app.addEventListener("input", e => {
+  const t = e.target;
+  if (t.dataset.i != null) { S.names[+t.dataset.i] = t.value; save(); }
+});
+app.addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.c) { S.cats = t.checked ? [...new Set([...S.cats, t.dataset.c])] : S.cats.filter(c => c !== t.dataset.c); save(); const er = $("#err"); if (er) er.textContent = ""; }
+  if (t.id === "hint") { S.hint = t.checked; save(); }
+});
+
+// papel picado
+const cols = ["#ffc72c","#00c2b8","#ffffff","#7be0ff","#ff8a3d","#b8f25c"];
+$("#flags").innerHTML = Array.from({length: 12}, (_, i) => {
+  const x = i * 60 + 6, y = 4 + Math.sin((i + .5) / 12 * Math.PI) * 13;
+  return `<g transform="translate(${x} ${y})"><path d="M0 0h48v40l-6 8-6-8-6 8-6-8-6 8-6-8-6 8-6-8z" fill="${cols[i % cols.length]}"/>
+    <circle cx="24" cy="18" r="6" fill="var(--bg)"/><path d="M10 8h6v4h-6zM32 8h6v4h-6zM14 30l4 4 4-4M26 30l4 4 4-4" fill="var(--bg)" stroke="var(--bg)" stroke-width="1.5"/></g>`;
+}).join("");
+
+const H = window.claude?.hot;
+H?.snapshot?.(() => ({screen: S.screen, g: S.g}));
+const boot = d => { if (d && d.g && d.screen) { S.g = d.g; S.screen = d.screen; } render(); };
+H?.ready ? H.ready(boot) : boot(H?.data ?? {});
+}
+</script>
+</body>
+</html>
